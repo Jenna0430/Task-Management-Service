@@ -45,3 +45,15 @@ func GetAllDepartments(db *sql.DB)([]models.Department, error) {
 	}
 	return departments, nil
 }
+
+func UpdateDepartment(db *sql.DB, id int, name string) error {
+	query := "UPDATE department SET name = ? WHERE id = ?"
+	_, err := db.Exec(query, name, id)
+	return err
+}
+
+func DeleteDepartment(db *sql.DB, id int) error {
+	query := "DELETE FROM department WHERE id = ?"
+	_, err := db.Exec(query, id)
+	return err
+}
